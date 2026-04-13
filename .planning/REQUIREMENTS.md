@@ -172,24 +172,88 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 – AUTH-09 | Phase 1 | Pending |
-| PAY-01 – PAY-10 | Phase 2 | Pending |
-| CASH-01 – CASH-05 | Phase 3 | Pending |
-| STAT-01 – STAT-04 | Phase 3 | Pending |
-| STCK-01 – STCK-09 | Phase 3 | Pending |
-| GARD-01 – GARD-06 | Phase 4 | Pending |
-| HIST-01 – HIST-07 | Phase 4 | Pending |
-| NOTF-01 – NOTF-05 | Phase 5 | Pending |
-| GRWT-01 – GRWT-07 | Phase 6 | Pending |
-| SANC-01 – SANC-07 | Phase 7 | Pending |
-| DARK-01 – DARK-03 | Phase 7 | Pending |
-| PLAT-01 – PLAT-04 | Phase 8 | Pending |
+| AUTH-01 | Phase 1 — Foundation + Auth | Pending |
+| AUTH-02 | Phase 1 — Foundation + Auth | Pending |
+| AUTH-03 | Phase 1 — Foundation + Auth | Pending |
+| AUTH-04 | Phase 1 — Foundation + Auth | Pending |
+| AUTH-05 | Phase 1 — Foundation + Auth | Pending |
+| AUTH-06 | Phase 1 — Foundation + Auth | Pending |
+| AUTH-07 | Phase 1 — Foundation + Auth | Pending |
+| AUTH-08 | Phase 1 — Foundation + Auth | Pending |
+| AUTH-09 | Phase 1 — Foundation + Auth | Pending |
+| PAY-01 | Phase 2 — Pay Bridge + UPI Flow | Pending |
+| PAY-02 | Phase 2 — Pay Bridge + UPI Flow | Pending |
+| PAY-03 | Phase 2 — Pay Bridge + UPI Flow | Pending |
+| PAY-04 | Phase 2 — Pay Bridge + UPI Flow | Pending |
+| PAY-05 | Phase 2 — Pay Bridge + UPI Flow | Pending |
+| PAY-06 | Phase 2 — Pay Bridge + UPI Flow | Pending |
+| PAY-07 | Phase 2 — Pay Bridge + UPI Flow | Pending |
+| PAY-08 | Phase 2 — Pay Bridge + UPI Flow | Pending |
+| PAY-09 | Phase 2 — Pay Bridge + UPI Flow | Pending |
+| PAY-10 | Phase 2 — Pay Bridge + UPI Flow | Pending |
+| CASH-01 | Phase 3 — Cash Entry + The Stack | Pending |
+| CASH-02 | Phase 3 — Cash Entry + The Stack | Pending |
+| CASH-03 | Phase 3 — Cash Entry + The Stack | Pending |
+| CASH-04 | Phase 3 — Cash Entry + The Stack | Pending |
+| CASH-05 | Phase 3 — Cash Entry + The Stack | Pending |
+| STAT-01 | Phase 3 — Cash Entry + The Stack | Pending |
+| STAT-02 | Phase 3 — Cash Entry + The Stack | Pending |
+| STAT-03 | Phase 3 — Cash Entry + The Stack | Pending |
+| STAT-04 | Phase 3 — Cash Entry + The Stack | Pending |
+| STCK-01 | Phase 3 — Cash Entry + The Stack | Pending |
+| STCK-02 | Phase 3 — Cash Entry + The Stack | Pending |
+| STCK-03 | Phase 3 — Cash Entry + The Stack | Pending |
+| STCK-04 | Phase 3 — Cash Entry + The Stack | Pending |
+| STCK-05 | Phase 3 — Cash Entry + The Stack | Pending |
+| STCK-06 | Phase 3 — Cash Entry + The Stack | Pending |
+| STCK-07 | Phase 3 — Cash Entry + The Stack | Pending |
+| STCK-08 | Phase 3 — Cash Entry + The Stack | Pending |
+| STCK-09 | Phase 3 — Cash Entry + The Stack | Pending |
+| GARD-01 | Phase 4 — Garden + History | Pending |
+| GARD-02 | Phase 4 — Garden + History | Pending |
+| GARD-03 | Phase 4 — Garden + History | Pending |
+| GARD-04 | Phase 4 — Garden + History | Pending |
+| GARD-05 | Phase 4 — Garden + History | Pending |
+| GARD-06 | Phase 4 — Garden + History | Pending |
+| HIST-01 | Phase 4 — Garden + History | Pending |
+| HIST-02 | Phase 4 — Garden + History | Pending |
+| HIST-03 | Phase 4 — Garden + History | Pending |
+| HIST-04 | Phase 4 — Garden + History | Pending |
+| HIST-05 | Phase 4 — Garden + History | Pending |
+| HIST-06 | Phase 4 — Garden + History | Pending |
+| HIST-07 | Phase 4 — Garden + History | Pending |
+| NOTF-01 | Phase 5 — Notifications | Pending |
+| NOTF-02 | Phase 5 — Notifications | Pending |
+| NOTF-03 | Phase 5 — Notifications | Pending |
+| NOTF-04 | Phase 5 — Notifications | Pending |
+| NOTF-05 | Phase 5 — Notifications | Pending |
+| GRWT-01 | Phase 6 — Growth + CSV Export | Pending |
+| GRWT-02 | Phase 6 — Growth + CSV Export | Pending |
+| GRWT-03 | Phase 6 — Growth + CSV Export | Pending |
+| GRWT-04 | Phase 6 — Growth + CSV Export | Pending |
+| GRWT-05 | Phase 6 — Growth + CSV Export | Pending |
+| GRWT-06 | Phase 6 — Growth + CSV Export | Pending |
+| GRWT-07 | Phase 6 — Growth + CSV Export | Pending |
+| SANC-01 | Phase 7 — Sanctuary + Dark Mode | Pending |
+| SANC-02 | Phase 7 — Sanctuary + Dark Mode | Pending |
+| SANC-03 | Phase 7 — Sanctuary + Dark Mode | Pending |
+| SANC-04 | Phase 7 — Sanctuary + Dark Mode | Pending |
+| SANC-05 | Phase 7 — Sanctuary + Dark Mode | Pending |
+| SANC-06 | Phase 7 — Sanctuary + Dark Mode | Pending |
+| SANC-07 | Phase 7 — Sanctuary + Dark Mode | Pending |
+| DARK-01 | Phase 7 — Sanctuary + Dark Mode | Pending |
+| DARK-02 | Phase 7 — Sanctuary + Dark Mode | Pending |
+| DARK-03 | Phase 7 — Sanctuary + Dark Mode | Pending |
+| PLAT-01 | Phase 8 — Pre-Launch + EAS Build | Pending |
+| PLAT-02 | Phase 8 — Pre-Launch + EAS Build | Pending |
+| PLAT-03 | Phase 8 — Pre-Launch + EAS Build | Pending |
+| PLAT-04 | Phase 8 — Pre-Launch + EAS Build | Pending |
 
 **Coverage:**
-- v1 requirements: 68 total
-- Mapped to phases: 68
+- v1 requirements: 76 total (9 AUTH + 10 PAY + 5 CASH + 4 STAT + 9 STCK + 6 GARD + 7 HIST + 5 NOTF + 7 GRWT + 7 SANC + 3 DARK + 4 PLAT)
+- Mapped to phases: 76
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-04-12*
-*Last updated: 2026-04-12 after initial definition*
+*Last updated: 2026-04-12 — traceability table expanded with per-requirement phase assignments after roadmap creation*

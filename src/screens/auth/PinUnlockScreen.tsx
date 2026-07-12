@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { View, Text, StyleSheet } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { colors } from '../../constants/colors'
 import { fonts, fontSize, spacing } from '../../constants/typography'
 import { PinDots } from '../../components/PinDots'
@@ -18,7 +17,6 @@ const MAX_ATTEMPTS_BEFORE_LOCKOUT = 5
 const LOCKOUT_MS = 30000
 
 export function PinUnlockScreen() {
-  const insets = useSafeAreaInsets()
   const [pin, setPin] = useState('')
   const [wrongPin, setWrongPin] = useState(false)
   const [failedAttempts, setFailedAttempts] = useState(0)
@@ -144,7 +142,7 @@ export function PinUnlockScreen() {
         name="leaf"
         size={48}
         color={colors.primary}
-        style={[styles.logo, { marginTop: insets.top }]}
+        style={styles.logo}
       />
       <Text style={styles.heading}>Welcome back</Text>
       <PinDots filledCount={pin.length} error={wrongPin || isLockedOut} />
@@ -161,9 +159,10 @@ export function PinUnlockScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    flex:            1,
-    backgroundColor: colors.bg,
-    alignItems:      'center',
+    flex:              1,
+    backgroundColor:   colors.bg,
+    alignItems:        'center',
+    justifyContent:    'center',
     paddingHorizontal: spacing.lg,
   },
   logo: {

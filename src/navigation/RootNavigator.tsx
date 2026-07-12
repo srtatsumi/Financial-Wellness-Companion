@@ -18,11 +18,19 @@ export function RootNavigator() {
 
   useEffect(() => {
     async function hydrate() {
-      const storedPin = await hasStoredPin()
-      const biometricEnabled = await getBiometricEnabled()
-      useAuthStore.getState().setHasPin(storedPin)
-      useAuthStore.getState().setBiometricEnabled(biometricEnabled)
-      setHydrated(true)
+      try {
+        const storedPin = await hasStoredPin()
+        const biometricEnabled = await getBiometricEnabled()
+        useAuthStore.getState().setHasPin(storedPin)
+        useAuthStore.getState().setBiometricEnabled(biometricEnabled)
+      } catch (e) {
+        // Fail safe: treat as a fresh install rather than hanging forever
+        // (e.g. SecureStore unavailable on Web, or no device passcode on iOS).
+        useAuthStore.getState().setHasPin(false)
+        useAuthStore.getState().setBiometricEnabled(false)
+      } finally {
+        setHydrated(true)
+      }
     }
     hydrate()
   }, [])

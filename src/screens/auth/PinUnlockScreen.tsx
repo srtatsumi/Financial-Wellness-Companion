@@ -59,10 +59,20 @@ export function PinUnlockScreen() {
     setPin(next)
 
     if (next.length === PIN_LENGTH) {
-      const ok = await verifyPin(next)
-      if (ok) {
-        useAuthStore.getState().setAuthenticated(true)
-      } else {
+      try {
+        const ok = await verifyPin(next)
+        if (ok) {
+          useAuthStore.getState().setAuthenticated(true)
+        } else {
+          setWrongPin(true)
+          setPin('')
+          errorTimer.current = setTimeout(() => {
+            setWrongPin(false)
+          }, ERROR_CLEAR_MS)
+        }
+      } catch (e) {
+        // SecureStore failed to read the PIN — fail toward the same "wrong PIN" UX
+        // rather than leaving the keypad silently unresponsive.
         setWrongPin(true)
         setPin('')
         errorTimer.current = setTimeout(() => {

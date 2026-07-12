@@ -17,6 +17,7 @@ type Props = StackScreenProps<AuthStackParamList, 'PinConfirm'>
 export function PinConfirmScreen({ navigation, route }: Props) {
   const [confirmPin, setConfirmPin] = useState('')
   const [mismatch, setMismatch] = useState(false)
+  const [setupError, setSetupError] = useState(false)
 
   function handleKeyPress(digit: string) {
     if (confirmPin.length >= 6) return
@@ -33,14 +34,22 @@ export function PinConfirmScreen({ navigation, route }: Props) {
 
   async function handleComplete(candidate: string) {
     if (candidate === route.params.pin) {
-      await setPin(route.params.pin)
-      useAuthStore.getState().setHasPin(true)
+      try {
+        setSetupError(false)
+        await setPin(route.params.pin)
+        useAuthStore.getState().setHasPin(true)
 
-      const available = await isBiometricAvailable()
-      if (available) {
-        navigation.navigate('BiometricEnroll')
-      } else {
-        useAuthStore.getState().setAuthenticated(true)
+        const available = await isBiometricAvailable()
+        if (available) {
+          navigation.navigate('BiometricEnroll')
+        } else {
+          useAuthStore.getState().setAuthenticated(true)
+        }
+      } catch (e) {
+        // SecureStore failed to persist the PIN — surface an inline error and let the
+        // user retry rather than leaving the keypad silently unresponsive.
+        setSetupError(true)
+        setConfirmPin('')
       }
     } else {
       setMismatch(true)
@@ -54,9 +63,12 @@ export function PinConfirmScreen({ navigation, route }: Props) {
       <Text style={styles.heading}>Confirm your key</Text>
       <Text style={styles.subtitle}>Enter the same 6-digit PIN</Text>
       <View style={styles.dotsWrap}>
-        <PinDots filledCount={confirmPin.length} error={mismatch} />
+        <PinDots filledCount={confirmPin.length} error={mismatch || setupError} />
         {mismatch && (
           <Text style={styles.errorText}>{"PINs don't match. Try again."}</Text>
+        )}
+        {setupError && (
+          <Text style={styles.errorText}>Couldn&apos;t save your PIN. Please try again.</Text>
         )}
       </View>
       <NumericKeypad onKeyPress={handleKeyPress} onBackspace={handleBackspace} />

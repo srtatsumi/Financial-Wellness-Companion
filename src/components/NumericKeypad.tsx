@@ -35,6 +35,14 @@ export function NumericKeypad({ onKeyPress, onBackspace }: NumericKeypadProps) {
         </View>
       ))}
       <View style={styles.row}>
+        <View style={styles.spacer} />
+        <TouchableOpacity
+          style={styles.key}
+          activeOpacity={0.7}
+          onPress={() => onKeyPress('0')}
+        >
+          <Text style={styles.keyText}>0</Text>
+        </TouchableOpacity>
         <TouchableOpacity
           style={styles.key}
           activeOpacity={0.7}
@@ -43,14 +51,6 @@ export function NumericKeypad({ onKeyPress, onBackspace }: NumericKeypadProps) {
         >
           <Ionicons name="backspace-outline" size={24} color={colors.muted} />
         </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.key}
-          activeOpacity={0.7}
-          onPress={() => onKeyPress('0')}
-        >
-          <Text style={styles.keyText}>0</Text>
-        </TouchableOpacity>
-        <View style={styles.spacer} />
       </View>
     </View>
   )

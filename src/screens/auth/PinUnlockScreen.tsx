@@ -14,12 +14,19 @@ import { useAuthStore } from '../../store/authStore'
 
 const PIN_LENGTH = 6
 const ERROR_CLEAR_MS = 1500
+const MAX_ATTEMPTS_BEFORE_LOCKOUT = 5
+const LOCKOUT_MS = 30000
 
 export function PinUnlockScreen() {
   const insets = useSafeAreaInsets()
   const [pin, setPin] = useState('')
   const [wrongPin, setWrongPin] = useState(false)
+  const [failedAttempts, setFailedAttempts] = useState(0)
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null)
+  const [lockoutSecondsLeft, setLockoutSecondsLeft] = useState(0)
   const errorTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const lockoutInterval = useRef<ReturnType<typeof setInterval> | null>(null)
+  const isLockedOut = lockedUntil !== null
 
   useEffect(() => {
     async function attemptBiometric() {
@@ -44,8 +51,53 @@ export function PinUnlockScreen() {
   useEffect(() => {
     return () => {
       if (errorTimer.current) clearTimeout(errorTimer.current)
+      if (lockoutInterval.current) clearInterval(lockoutInterval.current)
     }
   }, [])
+
+  // Cool-down countdown: ticks every second while locked out, then clears the
+  // lockout and resets the failed-attempt counter once time has elapsed.
+  useEffect(() => {
+    if (lockedUntil === null) return
+
+    function tick() {
+      const remainingMs = lockedUntil! - Date.now()
+      if (remainingMs <= 0) {
+        setLockedUntil(null)
+        setLockoutSecondsLeft(0)
+        setFailedAttempts(0)
+        if (lockoutInterval.current) {
+          clearInterval(lockoutInterval.current)
+          lockoutInterval.current = null
+        }
+      } else {
+        setLockoutSecondsLeft(Math.ceil(remainingMs / 1000))
+      }
+    }
+
+    tick()
+    lockoutInterval.current = setInterval(tick, 1000)
+    return () => {
+      if (lockoutInterval.current) clearInterval(lockoutInterval.current)
+    }
+  }, [lockedUntil])
+
+  function registerFailedAttempt() {
+    setWrongPin(true)
+    setPin('')
+    errorTimer.current = setTimeout(() => {
+      setWrongPin(false)
+    }, ERROR_CLEAR_MS)
+
+    setFailedAttempts((prev) => {
+      const next = prev + 1
+      if (next >= MAX_ATTEMPTS_BEFORE_LOCKOUT) {
+        setLockedUntil(Date.now() + LOCKOUT_MS)
+        return 0
+      }
+      return next
+    })
+  }
 
   function clearError() {
     if (errorTimer.current) {
@@ -56,6 +108,7 @@ export function PinUnlockScreen() {
   }
 
   async function handleKeyPress(digit: string) {
+    if (isLockedOut) return
     if (wrongPin) clearError()
     if (pin.length >= PIN_LENGTH) return
 
@@ -66,27 +119,21 @@ export function PinUnlockScreen() {
       try {
         const ok = await verifyPin(next)
         if (ok) {
+          setFailedAttempts(0)
           useAuthStore.getState().setAuthenticated(true)
         } else {
-          setWrongPin(true)
-          setPin('')
-          errorTimer.current = setTimeout(() => {
-            setWrongPin(false)
-          }, ERROR_CLEAR_MS)
+          registerFailedAttempt()
         }
       } catch (e) {
         // SecureStore failed to read the PIN — fail toward the same "wrong PIN" UX
         // rather than leaving the keypad silently unresponsive.
-        setWrongPin(true)
-        setPin('')
-        errorTimer.current = setTimeout(() => {
-          setWrongPin(false)
-        }, ERROR_CLEAR_MS)
+        registerFailedAttempt()
       }
     }
   }
 
   function handleBackspace() {
+    if (isLockedOut) return
     if (wrongPin) clearError()
     setPin((prev) => prev.slice(0, -1))
   }
@@ -100,8 +147,11 @@ export function PinUnlockScreen() {
         style={[styles.logo, { marginTop: insets.top }]}
       />
       <Text style={styles.heading}>Welcome back</Text>
-      <PinDots filledCount={pin.length} error={wrongPin} />
-      {wrongPin && <Text style={styles.error}>Incorrect PIN — try again.</Text>}
+      <PinDots filledCount={pin.length} error={wrongPin || isLockedOut} />
+      {wrongPin && !isLockedOut && <Text style={styles.error}>Incorrect PIN — try again.</Text>}
+      {isLockedOut && (
+        <Text style={styles.error}>Too many attempts. Try again in {lockoutSecondsLeft}s.</Text>
+      )}
       <View style={styles.keypadWrap}>
         <NumericKeypad onKeyPress={handleKeyPress} onBackspace={handleBackspace} />
       </View>

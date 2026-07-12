@@ -33,7 +33,15 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. On every subsequent launch, the PIN Unlock screen appears and the biometric prompt fires automatically
   4. Entering the correct PIN or successful biometric auth navigates the user into the main tabs — unauthenticated state never reaches MainTabs
   5. "Log Out" in Sanctuary returns the user to PIN Unlock on next open without deleting PIN or transaction data
-**Plans**: TBD
+**Plans**: 7 plans
+Plans:
+- [x] 01-01-PLAN.md — Bootstrap fonts + DB gate (already executed)
+- [ ] 01-02-PLAN.md — Foundation: auth services + PIN/UI primitives + navigation contracts (AUTH-09)
+- [ ] 01-03-PLAN.md — Onboarding 3-slide carousel + notification permission (AUTH-01)
+- [ ] 01-04-PLAN.md — PIN Setup + Confirm with secure-store persistence (AUTH-02)
+- [ ] 01-05-PLAN.md — Biometric Enroll + PIN Unlock with fallback (AUTH-03/04/05/06)
+- [ ] 01-06-PLAN.md — Sanctuary Log Out stub + tab placeholders (AUTH-08)
+- [ ] 01-07-PLAN.md — Navigation shell: RootNavigator/AuthStack/MainTabs + App.tsx wiring (AUTH-07)
 **UI hint**: yes
 
 ### Phase 2: Pay Bridge + UPI Flow
@@ -129,7 +137,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Auth | 0/TBD | Not started | - |
+| 1. Foundation + Auth | 1/7 | In progress | - |
 | 2. Pay Bridge + UPI Flow | 0/TBD | Not started | - |
 | 3. Cash Entry + The Stack | 0/TBD | Not started | - |
 | 4. Garden + History | 0/TBD | Not started | - |

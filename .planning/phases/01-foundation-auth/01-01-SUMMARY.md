@@ -29,7 +29,7 @@ key-decisions:
 patterns-established:
   - "Pattern: any future root-level gating logic should extend useAppBootstrap's BootstrapState shape rather than adding parallel bootstrap hooks"
 
-requirements-completed: [AUTH-07]
+requirements-completed: []
 
 # Metrics
 duration: 12min

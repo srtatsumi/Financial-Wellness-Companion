@@ -1,12 +1,14 @@
 // src/screens/onboarding/OnboardingScreen.tsx
 // 3-slide onboarding carousel (Welcome, Privacy, Reminders) shown to first-time users before PIN setup.
 import React, { useRef, useState } from 'react'
-import { View, Text, FlatList, StyleSheet, useWindowDimensions, NativeSyntheticEvent, NativeScrollEvent } from 'react-native'
+import { View, Text, FlatList, Switch, StyleSheet, useWindowDimensions, NativeSyntheticEvent, NativeScrollEvent } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import type { StackScreenProps } from '@react-navigation/stack'
 import { colors } from '../../constants/colors'
 import { fonts, fontSize, spacing } from '../../constants/typography'
 import { PillButton } from '../../components/PillButton'
+import { TimePickerDrum, TimePickerDrumValue } from '../../components/TimePickerDrum'
+import { requestNotificationPermission } from '../../services/notificationService'
 import type { AuthStackParamList } from '../../navigation/types'
 
 type Props = StackScreenProps<AuthStackParamList, 'Onboarding'>
@@ -17,10 +19,18 @@ export function OnboardingScreen({ navigation }: Props) {
   const { width } = useWindowDimensions()
   const listRef = useRef<FlatList>(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [reminderTime, setReminderTime] = useState<TimePickerDrumValue>({ hour: 9, minute: 0, period: 'PM' })
+  const [cashReminderEnabled, setCashReminderEnabled] = useState(true)
+  const [stackReminderEnabled, setStackReminderEnabled] = useState(true)
 
   function goToSlide(index: number) {
     listRef.current?.scrollToIndex({ index, animated: true })
     setActiveIndex(index)
+  }
+
+  async function handleFinish() {
+    await requestNotificationPermission()
+    navigation.navigate('PinSetup')
   }
 
   function handleMomentumScrollEnd(e: NativeSyntheticEvent<NativeScrollEvent>) {
@@ -59,8 +69,34 @@ export function OnboardingScreen({ navigation }: Props) {
       </View>
       <PillButton label="Sounds good →" onPress={() => goToSlide(2)} />
     </View>,
-    <View key="slide-3" style={[styles.slide, { width }]}>
-      <Text style={styles.heading}>Slide 3 placeholder</Text>
+    <View key="slide-3" style={[styles.slide, styles.slideLeft, { width }]}>
+      <Text style={styles.headingLeft}>Set your daily reminder</Text>
+      <Text style={styles.subtitleLeft}>
+        We&apos;ll nudge you at end of day to log cash and clear The Stack.
+      </Text>
+      <View style={styles.drumWrapper}>
+        <TimePickerDrum value={reminderTime} onChange={setReminderTime} />
+      </View>
+      <View style={styles.toggleRow}>
+        <Text style={styles.toggleLabel}>Cash Reminder</Text>
+        <Switch
+          value={cashReminderEnabled}
+          onValueChange={setCashReminderEnabled}
+          trackColor={{ true: colors.primary, false: colors.surface }}
+        />
+      </View>
+      <View style={styles.hairline} />
+      <View style={styles.toggleRow}>
+        <Text style={styles.toggleLabel}>Stack Reminder</Text>
+        <Switch
+          value={stackReminderEnabled}
+          onValueChange={setStackReminderEnabled}
+          trackColor={{ true: colors.primary, false: colors.surface }}
+        />
+      </View>
+      <View style={styles.slide3CtaWrapper}>
+        <PillButton label="Start my garden 🌿" onPress={handleFinish} />
+      </View>
     </View>,
   ]
 
@@ -170,5 +206,49 @@ const styles = StyleSheet.create({
   },
   dotInactive: {
     backgroundColor: colors.surface,
+  },
+  slideLeft: {
+    alignItems:     'flex-start',
+    justifyContent: 'flex-start',
+    paddingTop:     spacing['3xl'],
+  },
+  headingLeft: {
+    fontFamily:   fonts.display,
+    fontSize:     fontSize['3xl'],
+    color:        colors.text,
+    textAlign:    'left',
+    marginBottom: spacing.sm,
+  },
+  subtitleLeft: {
+    fontFamily:   fonts.body,
+    fontSize:     fontSize.lg,
+    color:        colors.muted,
+    textAlign:    'left',
+    marginBottom: spacing['2xl'],
+  },
+  drumWrapper: {
+    alignSelf:    'center',
+    marginBottom: spacing['2xl'],
+  },
+  toggleRow: {
+    flexDirection:  'row',
+    alignItems:     'center',
+    justifyContent: 'space-between',
+    alignSelf:      'stretch',
+    paddingVertical: spacing.sm,
+  },
+  toggleLabel: {
+    fontFamily: fonts.body,
+    fontSize:   fontSize.lg,
+    color:      colors.text,
+  },
+  hairline: {
+    alignSelf:       'stretch',
+    height:          1,
+    backgroundColor: colors.surface,
+  },
+  slide3CtaWrapper: {
+    alignSelf: 'stretch',
+    marginTop: spacing['2xl'],
   },
 })

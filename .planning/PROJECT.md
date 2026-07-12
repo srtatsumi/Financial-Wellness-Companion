@@ -22,16 +22,15 @@ Confirmed spending only, calm UI — the user always knows exactly what left the
 - ✓ Database singleton — `initDatabase()` / `getDb()` with WAL mode — `src/db/database.ts` — existing
 - ✓ Zustand auth store — `isAuthenticated`, `hasPin`, `biometricEnabled` — `src/store/authStore.ts` — existing
 - ✓ Zustand transaction store — `gardenTotal`, `stackCount`, `recentBlooms` — `src/store/transactionStore.ts` — existing
+- ✓ Onboarding flow — 3-slide carousel with privacy messaging and reminder time picker — `src/screens/onboarding/OnboardingScreen.tsx` — Phase 1
+- ✓ PIN Setup/Confirm screens — 6-digit entry with confirm step, secure-store persistence — `src/screens/auth/PinSetupScreen.tsx`, `PinConfirmScreen.tsx` — Phase 1
+- ✓ Biometric Enroll + PIN Unlock screens — biometric auto-prompt with 6-digit PIN fallback, brute-force lockout — `src/screens/auth/BiometricEnrollScreen.tsx`, `PinUnlockScreen.tsx` — Phase 1
+- ✓ Navigation shell — RootNavigator auth gate, AuthStack, MainTabs (6-tab skeleton) — `src/navigation/` — Phase 1
+- ✓ Sanctuary Log Out stub — minimal placeholder with functional Log Out button — `src/screens/sanctuary/SanctuaryScreen.tsx` — Phase 1
 
 ### Active
 
 <!-- Current scope. Building toward these. -->
-
-**Auth (Week 2)**
-- [ ] Onboarding flow — 3-slide carousel with privacy messaging and reminder time picker
-- [ ] PIN Setup screen — 6-dot PIN entry with confirm step and optional biometric prompt
-- [ ] PIN Unlock screen — biometric auto-prompt with 6-dot PIN fallback
-- [ ] RootNavigator — auth gate routing AuthStack vs MainTabs based on `hasPin`
 
 **Pay (Week 3–4)**
 - [ ] Pay Bridge screen — amount + UPI ID input, 2×2 UPI app grid, validation, error state
@@ -83,7 +82,7 @@ Confirmed spending only, calm UI — the user always knows exactly what left the
 - **Fonts:** Playfair Display (headings/amounts) and Nunito (body) are loaded via expo-font. Space Mono used for all numeric/ID/date display.
 - **Transaction status rule:** Garden total = `status='success'` only. Failed never shown in Garden. Cash always `status='success'`, never enters The Stack.
 - **Save-before-fire rule:** Write to SQLite BEFORE firing the UPI intent — zero data loss if app crashes mid-payment.
-- **Week 1 complete:** Foundation files exist in `src/` (constants, db, store). `App.tsx` and `index.ts` are entry points.
+- **Phase 1 complete:** Foundation (constants, db, store) + full auth funnel shipped — onboarding, PIN setup/confirm, biometric enroll, PIN unlock (with brute-force lockout), navigation shell (RootNavigator/AuthStack/MainTabs), Sanctuary logout stub. `App.tsx` mounts the real navigation tree; the plan-01 placeholder is gone.
 
 ## Constraints
 
@@ -125,4 +124,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-12 after initialization*
+*Last updated: 2026-07-12 after Phase 1 (Foundation + Auth) completion*

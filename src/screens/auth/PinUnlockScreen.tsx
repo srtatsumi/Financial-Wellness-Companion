@@ -23,16 +23,20 @@ export function PinUnlockScreen() {
 
   useEffect(() => {
     async function attemptBiometric() {
-      const available = await isBiometricAvailable()
-      const enabled = await getBiometricEnabled()
-      if (available && enabled) {
-        const ok = await authenticate('Unlock Financial Wellness Companion')
-        if (ok) {
-          useAuthStore.getState().setAuthenticated(true)
+      try {
+        const available = await isBiometricAvailable()
+        const enabled = await getBiometricEnabled()
+        if (available && enabled) {
+          const ok = await authenticate('Unlock Financial Wellness Companion')
+          if (ok) {
+            useAuthStore.getState().setAuthenticated(true)
+          }
+          // if not ok: do nothing — user falls back to PIN (AUTH-06)
         }
-        // if not ok: do nothing — user falls back to PIN (AUTH-06)
+        // if !available or !enabled: render PIN-only, do NOT call authenticate() (D-03)
+      } catch {
+        // Biometric check/prompt failed — silently fall back to PIN entry.
       }
-      // if !available or !enabled: render PIN-only, do NOT call authenticate() (D-03)
     }
     attemptBiometric()
   }, [])

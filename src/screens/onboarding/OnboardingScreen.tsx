@@ -29,7 +29,11 @@ export function OnboardingScreen({ navigation }: Props) {
   }
 
   async function handleFinish() {
-    await requestNotificationPermission()
+    try {
+      await requestNotificationPermission()
+    } catch {
+      // Non-fatal — reminders are opt-in; do not block PIN setup on a permission-prompt failure.
+    }
     navigation.navigate('PinSetup')
   }
 

@@ -12,18 +12,26 @@ import { useAuthStore } from '../../store/authStore'
 
 export function BiometricEnrollScreen() {
   async function handleEnable() {
-    const ok = await authenticate('Enable biometric unlock')
-    if (ok) {
-      await setBiometricEnabled(true)
-      useAuthStore.getState().setBiometricEnabled(true)
-      useAuthStore.getState().setAuthenticated(true)
+    try {
+      const ok = await authenticate('Enable biometric unlock')
+      if (ok) {
+        await setBiometricEnabled(true)
+        useAuthStore.getState().setBiometricEnabled(true)
+        useAuthStore.getState().setAuthenticated(true)
+      }
+      // if not ok: remain on screen — user can retry or Skip
+    } catch {
+      // Biometric prompt or persistence failed — remain on screen, user can retry or Skip.
     }
-    // if not ok: remain on screen — user can retry or Skip
   }
 
   async function handleSkip() {
-    await setBiometricEnabled(false)
-    useAuthStore.getState().setBiometricEnabled(false)
+    try {
+      await setBiometricEnabled(false)
+      useAuthStore.getState().setBiometricEnabled(false)
+    } catch {
+      // Non-fatal — proceed even if persisting the disabled flag failed.
+    }
     useAuthStore.getState().setAuthenticated(true)
   }
 

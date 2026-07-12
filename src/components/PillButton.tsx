@@ -32,6 +32,7 @@ const styles = StyleSheet.create({
     alignItems:       'center',
     justifyContent:   'center',
     marginHorizontal: spacing['2xl'],
+    alignSelf:        'stretch',
   },
   buttonDisabled: {
     opacity: 0.5,

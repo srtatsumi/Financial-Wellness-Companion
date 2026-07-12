@@ -18,6 +18,10 @@ export interface TimePickerDrumProps {
 
 const ITEM_HEIGHT = 40
 const VISIBLE_ROWS = 3
+// Leading/trailing padding that centers the first/last item within the 3-row viewport.
+// Must be accounted for in getItemLayout's offset, since FlatList's own scroll-to-index
+// math is relative to contentContainerStyle padding, not just item index * item height.
+const DRUM_PADDING = ITEM_HEIGHT * Math.floor(VISIBLE_ROWS / 2)
 
 const HOURS   = Array.from({ length: 12 }, (_, i) => i + 1) // 1-12
 const MINUTES = Array.from({ length: 60 }, (_, i) => i)      // 0-59
@@ -56,11 +60,15 @@ function DrumColumn<T>({ data, selectedIndex, renderLabel, onSelect }: ColumnPro
         showsVerticalScrollIndicator={false}
         snapToInterval={ITEM_HEIGHT}
         decelerationRate="fast"
-        getItemLayout={(_, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })}
+        getItemLayout={(_, index) => ({
+          length: ITEM_HEIGHT,
+          offset: DRUM_PADDING + ITEM_HEIGHT * index,
+          index,
+        })}
         initialScrollIndex={selectedIndex}
         onMomentumScrollEnd={handleMomentumScrollEnd}
         contentContainerStyle={{
-          paddingVertical: ITEM_HEIGHT * Math.floor(VISIBLE_ROWS / 2),
+          paddingVertical: DRUM_PADDING,
         }}
         style={{ height: ITEM_HEIGHT * VISIBLE_ROWS }}
         renderItem={({ item, index }) => (

@@ -213,8 +213,7 @@ const styles = StyleSheet.create({
   },
   slideLeft: {
     alignItems:     'flex-start',
-    justifyContent: 'flex-start',
-    paddingTop:     spacing['3xl'],
+    justifyContent: 'center',
   },
   headingLeft: {
     fontFamily:   fonts.display,

@@ -23,8 +23,8 @@ export function AuthStack({ initialRouteName }: AuthStackProps) {
     >
       <Stack.Screen name="Onboarding" component={OnboardingScreen} options={{ gestureEnabled: false }} />
       <Stack.Screen name="PinSetup" component={PinSetupScreen} />
-      <Stack.Screen name="PinConfirm" component={PinConfirmScreen} />
-      <Stack.Screen name="BiometricEnroll" component={BiometricEnrollScreen} />
+      <Stack.Screen name="PinConfirm" component={PinConfirmScreen} options={{ gestureEnabled: false }} />
+      <Stack.Screen name="BiometricEnroll" component={BiometricEnrollScreen} options={{ gestureEnabled: false }} />
       <Stack.Screen name="PinUnlock" component={PinUnlockScreen} options={{ gestureEnabled: false }} />
     </Stack.Navigator>
   )

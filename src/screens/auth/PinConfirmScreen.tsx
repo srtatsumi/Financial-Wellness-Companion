@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     flex:              1,
     backgroundColor:   colors.bg,
     alignItems:        'center',
-    paddingTop:        spacing['3xl'],
+    justifyContent:    'center',
     paddingHorizontal: spacing.lg,
   },
   heading: {

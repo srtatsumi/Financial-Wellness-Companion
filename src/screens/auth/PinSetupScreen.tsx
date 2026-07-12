@@ -42,10 +42,10 @@ export function PinSetupScreen({ navigation }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    flex:            1,
-    backgroundColor: colors.bg,
-    alignItems:      'center',
-    paddingTop:      spacing['3xl'],
+    flex:              1,
+    backgroundColor:   colors.bg,
+    alignItems:        'center',
+    justifyContent:    'center',
     paddingHorizontal: spacing.lg,
   },
   heading: {

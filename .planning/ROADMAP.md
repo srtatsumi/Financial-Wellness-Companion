@@ -36,12 +36,12 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 7 plans
 Plans:
 - [x] 01-01-PLAN.md — Bootstrap fonts + DB gate (already executed)
-- [ ] 01-02-PLAN.md — Foundation: auth services + PIN/UI primitives + navigation contracts (AUTH-09)
-- [ ] 01-03-PLAN.md — Onboarding 3-slide carousel + notification permission (AUTH-01)
-- [ ] 01-04-PLAN.md — PIN Setup + Confirm with secure-store persistence (AUTH-02)
-- [ ] 01-05-PLAN.md — Biometric Enroll + PIN Unlock with fallback (AUTH-03/04/05/06)
-- [ ] 01-06-PLAN.md — Sanctuary Log Out stub + tab placeholders (AUTH-08)
-- [ ] 01-07-PLAN.md — Navigation shell: RootNavigator/AuthStack/MainTabs + App.tsx wiring (AUTH-07)
+- [x] 01-02-PLAN.md — Foundation: auth services + PIN/UI primitives + navigation contracts (AUTH-09)
+- [x] 01-03-PLAN.md — Onboarding 3-slide carousel + notification permission (AUTH-01)
+- [x] 01-04-PLAN.md — PIN Setup + Confirm with secure-store persistence (AUTH-02)
+- [x] 01-05-PLAN.md — Biometric Enroll + PIN Unlock with fallback (AUTH-03/04/05/06)
+- [x] 01-06-PLAN.md — Sanctuary Log Out stub + tab placeholders (AUTH-08)
+- [x] 01-07-PLAN.md — Navigation shell: RootNavigator/AuthStack/MainTabs + App.tsx wiring (AUTH-07)
 **UI hint**: yes
 
 ### Phase 2: Pay Bridge + UPI Flow

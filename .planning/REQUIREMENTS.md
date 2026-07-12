@@ -12,15 +12,15 @@
 
 ### Authentication
 
-- [ ] **AUTH-01**: App shows Onboarding (3 slides) on first launch when no PIN is set
-- [ ] **AUTH-02**: User can set a 6-digit PIN with confirm step after Onboarding
-- [ ] **AUTH-03**: User is prompted to enable biometric authentication after PIN setup
-- [ ] **AUTH-04**: App shows PIN Unlock screen on every subsequent launch
-- [ ] **AUTH-05**: Biometric prompt fires automatically on PIN Unlock screen
-- [ ] **AUTH-06**: User can fall back to 6-digit PIN entry if biometric fails or is unavailable
-- [ ] **AUTH-07**: RootNavigator gates MainTabs behind auth — unauthenticated users see AuthStack only
-- [ ] **AUTH-08**: "Log Out" in Sanctuary clears session without deleting PIN (shows PinUnlock on next open)
-- [ ] **AUTH-09**: PIN is stored in expo-secure-store only — never SQLite, never AsyncStorage
+- [x] **AUTH-01**: App shows Onboarding (3 slides) on first launch when no PIN is set
+- [x] **AUTH-02**: User can set a 6-digit PIN with confirm step after Onboarding
+- [x] **AUTH-03**: User is prompted to enable biometric authentication after PIN setup
+- [x] **AUTH-04**: App shows PIN Unlock screen on every subsequent launch
+- [x] **AUTH-05**: Biometric prompt fires automatically on PIN Unlock screen
+- [x] **AUTH-06**: User can fall back to 6-digit PIN entry if biometric fails or is unavailable
+- [x] **AUTH-07**: RootNavigator gates MainTabs behind auth — unauthenticated users see AuthStack only
+- [x] **AUTH-08**: "Log Out" in Sanctuary clears session without deleting PIN (shows PinUnlock on next open)
+- [x] **AUTH-09**: PIN is stored in expo-secure-store only — never SQLite, never AsyncStorage
 
 ### Pay Bridge (UPI)
 
@@ -172,15 +172,15 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1 — Foundation + Auth | Pending |
-| AUTH-02 | Phase 1 — Foundation + Auth | Pending |
-| AUTH-03 | Phase 1 — Foundation + Auth | Pending |
-| AUTH-04 | Phase 1 — Foundation + Auth | Pending |
-| AUTH-05 | Phase 1 — Foundation + Auth | Pending |
-| AUTH-06 | Phase 1 — Foundation + Auth | Pending |
-| AUTH-07 | Phase 1 — Foundation + Auth | Pending |
-| AUTH-08 | Phase 1 — Foundation + Auth | Pending |
-| AUTH-09 | Phase 1 — Foundation + Auth | Pending |
+| AUTH-01 | Phase 1 — Foundation + Auth | Done |
+| AUTH-02 | Phase 1 — Foundation + Auth | Done |
+| AUTH-03 | Phase 1 — Foundation + Auth | Done |
+| AUTH-04 | Phase 1 — Foundation + Auth | Done |
+| AUTH-05 | Phase 1 — Foundation + Auth | Done |
+| AUTH-06 | Phase 1 — Foundation + Auth | Done |
+| AUTH-07 | Phase 1 — Foundation + Auth | Done |
+| AUTH-08 | Phase 1 — Foundation + Auth | Done |
+| AUTH-09 | Phase 1 — Foundation + Auth | Done |
 | PAY-01 | Phase 2 — Pay Bridge + UPI Flow | Pending |
 | PAY-02 | Phase 2 — Pay Bridge + UPI Flow | Pending |
 | PAY-03 | Phase 2 — Pay Bridge + UPI Flow | Pending |
